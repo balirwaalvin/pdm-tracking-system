@@ -49,6 +49,22 @@ python manage.py runserver
 
 Open http://127.0.0.1:8000.
 
+### Environment variables
+
+Settings are read from the environment (or `.env`) in `config/settings.py`. Never commit `.env` or any key.
+
+| Variable | Purpose | Default when unset |
+| --- | --- | --- |
+| `SECRET_KEY` | Django secret key (Render generates one) | an insecure development key |
+| `DEBUG` | `True` for local work | `False` |
+| `ALLOWED_HOSTS` | Comma-separated host names | `localhost,127.0.0.1` |
+| `CSRF_TRUSTED_ORIGINS` | Comma-separated origins with scheme, for example `https://pdm.treez.tech` | none |
+| `DATABASE_URL` | PostgreSQL connection string | `postgres://postgres@localhost:5432/pdm_tracker` |
+| `AT_USERNAME`, `AT_API_KEY`, `AT_SENDER_ID` | Africa's Talking account for SMS (see below) | `sandbox`, no key, no sender ID |
+| `USSD_CALLBACK_TOKEN` | Secret that the USSD callback address must carry (see below) | none: the callback is open |
+| `SECURE_SSL_REDIRECT` | `True` in production to redirect HTTP to HTTPS | `False` |
+| `SECURE_HSTS_SECONDS` | HSTS max-age in production | `0` (off) |
+
 ## Demo accounts
 
 `seed_demo` creates a sample parish (Mukono › Goma › Seeta) and these users. Every password is `pdm12345` unless you pass `--password`.
