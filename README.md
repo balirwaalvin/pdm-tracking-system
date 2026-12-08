@@ -111,7 +111,7 @@ After signing in, each user lands on their own workspace: the work waiting for t
 
 ## Africa's Talking (USSD and SMS)
 
-The USSD callback is `POST /ussd/callback/` (no login; Africa's Talking sends `sessionId`, `serviceCode`, `phoneNumber` and `text`). In the Africa's Talking sandbox, create a USSD channel and set its callback URL to `https://pdm.treez.tech/ussd/callback/`.
+The USSD callback is `POST /ussd/callback/` (no login; Africa's Talking sends `sessionId`, `serviceCode`, `phoneNumber` and `text`). In the Africa's Talking sandbox, create a USSD channel and set its callback URL to `https://pdm.treez.tech/ussd/callback/?token=<USSD_CALLBACK_TOKEN>`. The Render blueprint generates `USSD_CALLBACK_TOKEN` (copy it from the service's Environment tab), and when it is set any callback without the matching `token` is refused with 403, so strangers cannot look up a household by posting its phone number. Leave it empty locally.
 
 SMS alerts need `AT_USERNAME`, `AT_API_KEY` and (optionally) `AT_SENDER_ID`. Without `AT_API_KEY` the alerts are saved and logged but not sent, so the system works fully without an account.
 
