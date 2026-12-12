@@ -125,6 +125,17 @@ SMS alerts need `AT_USERNAME`, `AT_API_KEY` and (optionally) `AT_SENDER_ID`. Wit
 
 **Reset the demo data** before a rehearsal: `python manage.py reset_demo --yes`, or sign in as `admin` and choose **Reset demo data** in the menu under your name (this is how to do it on the live site). A scheduled GitHub Action keeps the live site awake on 25 and 26 November.
 
+## Management commands
+
+| Command | What it does |
+| --- | --- |
+| `python manage.py seed_demo [--password <password>]` | Creates or updates the sample places, households, loans and demo users. Safe to run again: it updates the same records instead of making duplicates. |
+| `python manage.py reset_demo --yes` | Deletes everything done during a demo, including the audit trail, and rebuilds the sample data. |
+| `python manage.py flag_defaults [--as-of YYYY-MM-DD]` | Moves loans with an instalment 90 or more days overdue to Defaulted. |
+| `python manage.py escalate_complaints` | Moves complaints not resolved within 7 days up a level (parish to sub-county, sub-county to district). |
+
+On Render, `build.sh` runs `seed_demo`, `flag_defaults` and `escalate_complaints` after `migrate` on every deploy.
+
 ## Run the tests
 
 ```bash
