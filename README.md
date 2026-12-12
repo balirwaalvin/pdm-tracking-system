@@ -150,4 +150,13 @@ The repository includes a Render blueprint (`render.yaml`). In Render, choose **
 
 ## Tech stack
 
-Django 5 · PostgreSQL · Bootstrap 5 · django-auditlog · Africa's Talking (USSD and SMS)
+| Layer | Technology |
+| --- | --- |
+| Language and framework | Python 3.12, Django 5.2, server-rendered templates |
+| Database | PostgreSQL 16 (through `dj-database-url` and `psycopg`) |
+| Front end | Bootstrap 5.3.3 and Bootstrap Icons from a CDN, `django-crispy-forms` with `crispy-bootstrap5`; Chart.js 4 on the dashboard |
+| Audit trail | `django-auditlog` |
+| USSD and SMS | Africa's Talking (`africastalking`) |
+| Serving | `gunicorn`, with static files from `whitenoise` |
+| Settings | Environment variables, read with `python-dotenv` locally |
+| Hosting and CI | Render (`render.yaml` blueprint, `build.sh`), and GitHub Actions running the tests against PostgreSQL 16 |
