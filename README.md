@@ -10,6 +10,12 @@ Every PDM stakeholder (households, LC I chairpersons, Parish Chiefs, Parish Deve
 
 Under active development: a functional prototype within 10 days. See [docs/PROGRESS.md](docs/PROGRESS.md) for the day-by-day checklist.
 
+## Screenshots
+
+<img src="docs/screenshots/12-loan-page-full.png" alt="A loan page with its repayment schedule, SMS alerts and history" width="49%"> <img src="docs/screenshots/20-national-dashboard.png" alt="The national dashboard with totals and charts by district" width="49%">
+
+Thirty screenshots of the whole journey, taken on the live site with sample data, are in [docs/screenshots/](docs/screenshots/README.md), each labelled with its journey stage.
+
 ## Features so far
 
 - **Look and feel:** a consistent design system (`static/css/app.css`) with a logo, an icon sidebar that shows only the user's own pages, a sign-in page with the demo accounts, and visual progress for each loan.
